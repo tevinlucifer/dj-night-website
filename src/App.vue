@@ -64,10 +64,18 @@ async function submitRequest() {
         </span>
         <span class="brand-name">Royal Mount <small>Hotel · Pussellawa</small></span>
       </a>
+      <div class="event-kicker"><span></span> New Year's Eve · Pussellawa</div>
       <a class="header-link" href="#booking">Buy tickets <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
+      <div class="hero-banner">
+        <h1 id="event-title">Welcome the <em>New Year</em> in style.</h1>
+        <p class="intro">
+          Gather for a night of great food, golden memories and music that keeps you dancing.
+        </p>
+      </div>
+
       <section class="event-layout" aria-labelledby="event-title">
         <div class="poster-panel">
           <img
@@ -82,12 +90,6 @@ async function submitRequest() {
         </div>
 
         <div class="booking-panel" id="booking">
-          <div class="event-kicker"><span></span> New Year's Eve · Pussellawa</div>
-          <h1 id="event-title">Welcome the<br /><em>New Year</em> in style.</h1>
-          <p class="intro">
-            Gather for a night of great food, golden memories and music that keeps you dancing.
-          </p>
-
           <div class="event-details">
             <div class="detail-item">
               <span class="detail-icon" aria-hidden="true">✦</span>
@@ -157,7 +159,7 @@ async function submitRequest() {
             <button class="submit-button" type="submit" :disabled="isSubmitting">
               {{ isSubmitting ? 'Submitting order…' : 'Purchase a ticket' }} <span aria-hidden="true">→</span>
             </button>
-            <p class="form-note">Payment is confirmed manually by the hotel. No card is charged online.</p>
+            <p class="form-note">Payment is confirmed manually by the hotel. Pay at hotel desk. No card is charged online.</p>
           </form>
 
           <div v-else class="confirmation" role="status">
