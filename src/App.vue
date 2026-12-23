@@ -4,7 +4,7 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { firestore, isFirebaseConfigured } from './firebase'
 
 const ticketPrice = 3000
-const guestCount = ref(2)
+const guestCount = ref(1)
 const name = ref('')
 const email = ref('')
 const phone = ref('')
@@ -26,7 +26,7 @@ function resetBooking() {
   name.value = ''
   email.value = ''
   phone.value = ''
-  guestCount.value = 2
+  guestCount.value = 1
   errorMessage.value = ''
 }
 
