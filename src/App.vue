@@ -20,6 +20,16 @@ function updateGuests(amount) {
   guestCount.value = Math.min(10, Math.max(1, guestCount.value + amount))
 }
 
+function resetBooking() {
+  requestSent.value = false
+  bookingId.value = ''
+  name.value = ''
+  email.value = ''
+  phone.value = ''
+  guestCount.value = 2
+  errorMessage.value = ''
+}
+
 async function submitRequest() {
   if (!isFirebaseConfigured) {
     errorMessage.value = 'Online ticket ordering is not available yet. Please call the hotel desk to order.'
@@ -82,7 +92,7 @@ async function submitRequest() {
         <span class="brand-name">Royal Mount <small>Hotel · Pussellawa</small></span>
       </a>
       <div class="event-kicker"><span></span> New Year's Eve · Pussellawa</div>
-      <a class="header-link" href="#booking">Buy tickets <span aria-hidden="true">↗</span></a>
+      <a class="header-link" href="#booking" @click="resetBooking">Buy tickets <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
@@ -190,6 +200,9 @@ async function submitRequest() {
                 Our hotel team will be in touch.
               </p>
               <a href="tel:+94740335907">Questions? Call 074 033 5907 <span aria-hidden="true">↗</span></a>
+              <button type="button" class="submit-button" style="margin-top: 14px;" @click="resetBooking">
+                Buy more tickets <span aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
 
