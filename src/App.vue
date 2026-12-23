@@ -30,10 +30,14 @@ async function submitRequest() {
   errorMessage.value = ''
 
   try {
+    const cleanName = name.value.trim()
+    const cleanEmail = email.value.trim().toLowerCase()
+    const cleanPhone = phone.value.trim()
+
     const docRef = await addDoc(collection(firestore, 'ticket_bookings'), {
-      customer_name: name.value.trim(),
-      email: email.value.trim().toLowerCase(),
-      phone: phone.value.trim(),
+      customer_name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
       quantity: guestCount.value,
       ticket_price: ticketPrice,
       total_lkr: total.value,
@@ -43,6 +47,19 @@ async function submitRequest() {
 
     bookingId.value = docRef.id
     requestSent.value = true
+
+    // Send "Ticket order received" email automatically
+    fetch('/api/confirm-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: docRef.id,
+        customer_name: cleanName,
+        email: cleanEmail,
+        quantity: guestCount.value,
+        total_lkr: total.value,
+      }),
+    }).catch((err) => console.error('Confirmation email failed:', err))
   } catch (error) {
     console.error('Ticket order submission failed', error)
     errorMessage.value = 'Your order could not be saved. Please try again or call the hotel desk.'
